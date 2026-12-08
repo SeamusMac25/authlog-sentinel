@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import time
 from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
@@ -96,15 +97,21 @@ def run_rule(con: sqlite3.Connection, rule: Rule, overrides: dict | None = None)
 
 
 def run_all(con: sqlite3.Connection, rules: list[Rule],
-            overrides: dict[str, dict] | None = None) -> list[dict]:
+            overrides: dict[str, dict] | None = None,
+            timings: dict[str, float] | None = None) -> list[dict]:
     """Run every rule, store results in the alerts table, return alert dicts.
 
     ``overrides`` maps rule id -> {param: value} for tuning experiments.
+    If ``timings`` is given, it is filled with rule id -> seconds taken.
     """
     overrides = overrides or {}
     found = []
     for rule in rules:
-        for row in run_rule(con, rule, overrides.get(rule.id)):
+        t = time.perf_counter()
+        rows = run_rule(con, rule, overrides.get(rule.id))
+        if timings is not None:
+            timings[rule.id] = time.perf_counter() - t
+        for row in rows:
             row.update(rule_id=rule.id, rule_name=rule.name,
                        technique=rule.technique, severity=rule.severity)
             found.append(row)

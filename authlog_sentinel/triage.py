@@ -50,10 +50,14 @@ def enrich(con: sqlite3.Connection, alert: dict, related: list[str]) -> dict:
                            SUM(event_type='auth_success') AS successes,
                            MAX(is_internal) AS internal
                     FROM events WHERE src_ip = ?""", (ip,)).fetchone()
-    succ = q("""SELECT user, host, ts, method FROM events
-                WHERE event_type='auth_success' AND src_ip=? AND ts BETWEEN ? AND ?
-                ORDER BY ts""",
-             (ip, alert["start_ts"], alert["end_ts"] + 86400)).fetchall()
+    succ = q("""SELECT s.user, s.host, s.ts, s.method,
+                       EXISTS(SELECT 1 FROM events p WHERE p.event_type='auth_success'
+                              AND p.user=s.user AND p.src_ip=s.src_ip
+                              AND p.ts < ?) AS known_pair
+                FROM events s
+                WHERE s.event_type='auth_success' AND s.src_ip=? AND s.ts BETWEEN ? AND ?
+                ORDER BY s.ts""",
+             (alert["start_ts"], ip, alert["start_ts"], alert["end_ts"] + 86400)).fetchall()
     fails_in_window = q("""SELECT COUNT(*) AS n, SUM(invalid_user) AS invalid,
                                   COUNT(DISTINCT user) AS users
                            FROM events WHERE event_type='auth_failure' AND src_ip=?
@@ -87,6 +91,12 @@ def decide(alert: dict, ctx: dict, related_rules: set[str]) -> tuple[str, str]:
     rid = alert["rule_id"]
     if rid == "R007":
         return ESCALATE, "Remote root login succeeded; root should never log in over SSH."
+    known_internal = (ctx["internal"] and ctx["successes"]
+                      and all(x["known_pair"] for x in ctx["successes"]))
+    if rid == "R003" and known_internal:
+        return INVESTIGATE, ("Failures then success, but from an internal address this "
+                             "account has always used: looks like a service retrying after a "
+                             "config or key problem. Confirm with the owner before closing.")
     if rid == "R003":
         return ESCALATE, ("A login succeeded from the same source right after repeated "
                           "failures, so the guessing may have worked.")
@@ -97,6 +107,9 @@ def decide(alert: dict, ctx: dict, related_rules: set[str]) -> tuple[str, str]:
         return VERIFY, ("Valid credentials were used in an unusual way, but nothing else "
                         "is suspicious yet. Confirm with the account owner.")
     # failure-based rules: R001, R002, R006
+    if known_internal:
+        return INVESTIGATE, ("Internal source; the only successful logins from it are by "
+                             "accounts that normally use it. Likely a misconfigured service.")
     if ctx["successes"]:
         names = sorted({s["user"] for s in ctx["successes"]})
         return ESCALATE, (f"The same source later logged in successfully as {', '.join(names)}.")
