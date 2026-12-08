@@ -1,5 +1,7 @@
 # AuthLog Sentinel
 
+[![tests](https://github.com/SeamusMac25/authlog-sentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/SeamusMac25/authlog-sentinel/actions/workflows/tests.yml)
+
 **Detection rules for Linux SSH logins, written in SQL, tested against attacks with known answers, and turned into analyst triage reports.**
 
 AuthLog Sentinel reads an OpenSSH `auth.log` and loads it into SQLite. It then runs seven detection rules written as plain SQL, each mapped to MITRE ATT&CK. Every alert becomes a triage report of the kind a SOC analyst would hand to the next shift: what happened, enrichment, the evidence lines from the log, a disposition (escalate / verify / investigate / close), and next steps.
