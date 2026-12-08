@@ -1,0 +1,42 @@
+Nov  2 00:03:58 app01 sshd[9243]: Accepted publickey for monitor from 10.0.5.11 port 39652 ssh2: ED25519 SHA256:wgBvspfobxDwaciX73Wofd9XpbkLyVXlKhELOFkg9J1
+Nov  2 00:03:58 app01 sshd[9243]: pam_unix(sshd:session): session opened for user monitor(uid=992) by (uid=0)
+Nov  2 00:05:48 app01 sshd[9243]: Received disconnect from 10.0.5.11 port 39652:11: disconnected by user
+Nov  2 00:05:48 app01 sshd[9243]: Disconnected from user monitor 10.0.5.11 port 39652
+Nov  2 00:05:48 app01 sshd[9243]: pam_unix(sshd:session): session closed for user monitor
+Nov  2 01:04:41 app01 sshd[9256]: Accepted publickey for monitor from 10.0.5.11 port 43085 ssh2: ED25519 SHA256:N0Omeazc6ZxaVJQW4jQcf33X2IljbYVMllCKa5PmZI8
+Nov  2 01:04:41 app01 sshd[9256]: pam_unix(sshd:session): session opened for user monitor(uid=992) by (uid=0)
+Nov  2 01:05:43 app01 sshd[9256]: Received disconnect from 10.0.5.11 port 43085:11: disconnected by user
+Nov  2 01:05:43 app01 sshd[9256]: Disconnected from user monitor 10.0.5.11 port 43085
+Nov  2 01:05:43 app01 sshd[9256]: pam_unix(sshd:session): session closed for user monitor
+Nov  2 02:02:31 db01 sshd[9147]: Accepted publickey for backup from 10.0.5.10 port 50381 ssh2: ED25519 SHA256:d5NOCyd2qFVHZWqx1RLgnYQSDgb2uxpwtLx5298NZrO
+Nov  2 02:02:31 db01 sshd[9147]: pam_unix(sshd:session): session opened for user backup(uid=990) by (uid=0)
+Nov  2 02:04:37 bastion01 sshd[18151]: Invalid user guest from 192.0.2.157 port 41895
+Nov  2 02:04:38 bastion01 sshd[18151]: Failed password for invalid user guest from 192.0.2.157 port 41895 ssh2
+Nov  2 02:04:39 app01 sshd[9280]: Accepted publickey for monitor from 10.0.5.11 port 58097 ssh2: ED25519 SHA256:y31zLsWZuX6bD3p8+jUdV2xU6j6WcEqclq3T6xWbMka
+Nov  2 02:04:39 app01 sshd[9280]: pam_unix(sshd:session): session opened for user monitor(uid=992) by (uid=0)
+Nov  2 02:04:41 bastion01 sshd[18151]: Connection closed by invalid user guest 192.0.2.157 port 41895 [preauth]
+Nov  2 02:04:48 bastion01 sshd[18155]: Invalid user guest from 192.0.2.157 port 40863
+Nov  2 02:04:49 bastion01 sshd[18155]: Failed password for invalid user guest from 192.0.2.157 port 40863 ssh2
+Nov  2 02:04:52 bastion01 sshd[18155]: Connection closed by invalid user guest 192.0.2.157 port 40863 [preauth]
+Nov  2 02:05:00 bastion01 sshd[18273]: Invalid user hadoop from 198.51.100.20 port 43731
+Nov  2 02:05:01 bastion01 sshd[18273]: Failed password for invalid user hadoop from 198.51.100.20 port 43731 ssh2
+Nov  2 02:05:05 bastion01 sshd[18287]: Invalid user oracle from 198.51.100.20 port 48058
+Nov  2 02:05:07 bastion01 sshd[18287]: Failed password for invalid user oracle from 198.51.100.20 port 48058 ssh2
+Nov  2 02:05:08 bastion01 sshd[18287]: Connection closed by invalid user oracle 198.51.100.20 port 48058 [preauth]
+...
+Nov 11 06:44:37 bastion01 sshd[27562]: Invalid user test from 192.0.2.82 port 60823
+Nov 11 06:44:38 bastion01 sshd[27562]: Failed password for invalid user test from 192.0.2.82 port 60823 ssh2
+Nov 11 06:44:43 bastion01 sshd[27580]: Invalid user pi from 192.0.2.82 port 57914
+Nov 11 06:44:45 bastion01 sshd[27580]: Failed password for invalid user pi from 192.0.2.82 port 57914 ssh2
+Nov 11 06:44:50 bastion01 sshd[27601]: Invalid user jenkins from 192.0.2.82 port 64852
+Nov 11 06:44:51 bastion01 sshd[27601]: Failed password for invalid user jenkins from 192.0.2.82 port 64852 ssh2
+Nov 11 06:54:21 bastion01 sshd[47378]: Failed password for erin from 203.0.113.45 port 39558 ssh2
+Nov 11 06:54:26 bastion01 sshd[47411]: Failed password for erin from 203.0.113.45 port 53868 ssh2
+Nov 11 06:54:30 bastion01 sshd[47451]: Failed password for erin from 203.0.113.45 port 35379 ssh2
+Nov 11 06:54:36 bastion01 sshd[47453]: Failed password for erin from 203.0.113.45 port 43920 ssh2
+Nov 11 06:54:37 bastion01 sshd[47453]: Connection closed by authenticating user erin 203.0.113.45 port 43920 [preauth]
+Nov 11 06:54:42 bastion01 sshd[47471]: Failed password for erin from 203.0.113.45 port 43918 ssh2
+Nov 11 06:54:46 bastion01 sshd[47508]: Failed password for erin from 203.0.113.45 port 44091 ssh2
+Nov 11 06:54:49 bastion01 sshd[47508]: Connection closed by authenticating user erin 203.0.113.45 port 44091 [preauth]
+Nov 11 06:54:49 bastion01 sshd[47531]: Failed password for erin from 203.0.113.45 port 59264 ssh2
+Nov 11 06:54:52 bastion01 sshd[47546]: Failed password for erin from 203.0.113.45 port 38728 ssh2
