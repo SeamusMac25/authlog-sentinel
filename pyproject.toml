@@ -25,3 +25,4 @@ authlog_sentinel = ["rules/*.sql", "schema.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
