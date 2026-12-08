@@ -6,7 +6,7 @@
 -- param: min_users = 6
 -- param: gap_sec = 900
 -- description: One source IP fails against at least :min_users different usernames in one
--- description: burst (failures no more than :gap_sec apart). Spraying tries a few common
+-- description: burst (failures no more than :gap_sec seconds apart). Spraying tries a few common
 -- description: passwords across many accounts to stay under per-account lockout limits.
 -- false_positives: A shared jump box or NAT address where many real users mistype at once,
 -- false_positives: or a vulnerability scanner you run yourself. Allowlist known scanners.

@@ -9,8 +9,8 @@
 -- param: fast_threshold = 10
 -- param: window_sec = 300
 -- description: Catches guessing that stays under R001's speed limit: one source with at least
--- description: :min_failures failures spread over at least :min_duration_sec, never reaching
--- description: :fast_threshold failures in :window_sec (so it does not duplicate R001).
+-- description: :min_failures failures spread over at least :min_duration_sec seconds, never reaching
+-- description: :fast_threshold failures in :window_sec seconds (so it does not duplicate R001).
 -- false_positives: A misconfigured cron job or monitoring check that retries a bad password
 -- false_positives: every few minutes all day.
 WITH f AS (

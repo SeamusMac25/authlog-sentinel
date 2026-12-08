@@ -5,7 +5,7 @@
 -- severity: low
 -- param: learning_sec = 604800
 -- description: A successful login from an external IP this user has never logged in from
--- description: before. The first :learning_sec of the log (default 7 days) is a learning
+-- description: before. The first :learning_sec seconds of the log (7 days) is a learning
 -- description: period that builds each user's baseline and raises no alerts.
 -- false_positives: Travel, a new home ISP address, or a phone hotspot. Expect these; the
 -- false_positives: triage step is to confirm with the user, not to escalate straight away.

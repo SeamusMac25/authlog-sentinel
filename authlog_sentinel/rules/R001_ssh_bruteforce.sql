@@ -8,8 +8,8 @@
 -- param: gap_sec = 600
 -- param: max_users = 3
 -- description: One source IP fails to log in at least :threshold times inside any
--- description: :window_sec window, against at most :max_users usernames (password guessing,
--- description: not spraying). Failures separated by more than :gap_sec start a new burst,
+-- description: :window_sec-second window, against at most :max_users usernames (password guessing,
+-- description: not spraying). Failures separated by more than :gap_sec seconds start a new burst,
 -- description: so one long attack becomes one alert instead of hundreds.
 -- false_positives: A service account with a broken key or an old saved password retrying
 -- false_positives: in a loop. Usually an internal source; check with the service owner.

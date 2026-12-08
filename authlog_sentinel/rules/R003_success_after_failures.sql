@@ -6,7 +6,7 @@
 -- param: min_failures = 5
 -- param: lookback_sec = 3600
 -- description: A login succeeds from a source IP that had at least :min_failures failed
--- description: logins in the :lookback_sec before it. This is the "the guessing worked" rule
+-- description: logins in the :lookback_sec seconds before it. This is the "the guessing worked" rule
 -- description: and the most important one to triage fast.
 -- false_positives: A real user who forgot a new password and got it right on the 6th try.
 -- false_positives: Check the source against the user's known locations and ask them.
